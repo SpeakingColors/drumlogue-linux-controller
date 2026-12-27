@@ -3,7 +3,7 @@ drumlogue Controller sends and receives the MIDI messages (CC and NRPN) of the K
 
 # Quick start
 - On the Korg drumlogue, turn on MIDI CC receive and transmit (and NRPN where the device has the option).
-- Insert the plugin on a MIDI track whose output goes to the Korg drumlogue, and send the track's MIDI to the device. Set the plugin's MIDI channel to the one the device listens on.
+- Load the plugin on an instrument track (it is listed with the instruments; its own sound output is silent, the sound comes from the hardware). Send the track's MIDI to the Korg drumlogue. Set the plugin's MIDI channel to the one the device listens on.
 - Move a value in the list: the matching message is sent to the device. Turn a knob on the device: the value moves in the plugin.
 - Use the group menu and the search box to find a control. Send all sends every value to the device at once.
 - Every control is an automatable parameter in your DAW.

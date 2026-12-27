@@ -22,7 +22,7 @@ ctl::ParseResult loadMap()
 class CtlProcessor : public juce::AudioProcessor, private juce::AudioProcessorParameter::Listener, private juce::Timer
 {
 public:
-    CtlProcessor() : AudioProcessor(BusesProperties()), mapRes(loadMap()), decoder(mapRes.params)
+    CtlProcessor() : AudioProcessor(BusesProperties().withOutput("Output", juce::AudioChannelSet::stereo(), true)), mapRes(loadMap()), decoder(mapRes.params)
     {
         auto ch = std::make_unique<juce::AudioParameterInt>(juce::ParameterID{ "midi_channel", 1 }, "MIDI channel", 1, 16, 1);
         channelParam = ch.get(); addParameter(ch.release());
@@ -48,7 +48,7 @@ public:
 
     void prepareToPlay(double, int) override { decoder.reset(); }
     void releaseResources() override {}
-    bool isBusesLayoutSupported(const BusesLayout&) const override { return true; }
+    bool isBusesLayoutSupported(const BusesLayout& l) const override { const auto o = l.getMainOutputChannelSet(); return l.getMainInputChannelSet().isDisabled() && (o == juce::AudioChannelSet::stereo() || o == juce::AudioChannelSet::mono()); }      // the output is silent, it is there so DAWs accept the plugin
 
     void processBlock(juce::AudioBuffer<float>& audio, juce::MidiBuffer& midi) override
     {
@@ -91,7 +91,7 @@ public:
     const juce::String getName() const override { return "drumlogue Controller"; }
     bool acceptsMidi() const override { return true; }
     bool producesMidi() const override { return true; }
-    bool isMidiEffect() const override { return true; }
+    bool isMidiEffect() const override { return false; }
     double getTailLengthSeconds() const override { return 0; }
     int getNumPrograms() override { return 1; }
     int getCurrentProgram() override { return 0; }

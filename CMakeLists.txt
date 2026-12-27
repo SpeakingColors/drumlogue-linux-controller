@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(DrumlogueController VERSION 0.1.0 LANGUAGES C CXX)
+project(DrumlogueController VERSION 0.1.1 LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
@@ -24,10 +24,11 @@ if(EXISTS ${CMAKE_SOURCE_DIR}/third_party/JUCE/CMakeLists.txt)
         PLUGIN_CODE Dl01
         FORMATS VST3 Standalone
         PRODUCT_NAME "drumlogue Controller"
-        IS_MIDI_EFFECT TRUE
+        IS_SYNTH TRUE          # an instrument, like the other controllers: DAWs hide or refuse a plugin without any sound output
+        IS_MIDI_EFFECT FALSE
         NEEDS_MIDI_INPUT TRUE
         NEEDS_MIDI_OUTPUT TRUE
-        VST3_CATEGORIES Tools
+        VST3_CATEGORIES Instrument External
         COPY_PLUGIN_AFTER_BUILD FALSE)
     target_sources(DrumlogueController PRIVATE src/Plugin.cpp)
     target_include_directories(DrumlogueController PRIVATE src)
